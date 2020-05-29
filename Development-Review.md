@@ -39,6 +39,22 @@
 ## Visualization of the Player Tracking Data
 
 * Formatting the json file into a pandas dataframe
+
+```
+'''
+A function to organize all the data required to visualize
+one play of NGS player tracking data
+10/1/2018 Update: the new parameter f_names, allows for the visualization
+  of multiple plays. The list should be pre ordered, which can be 
+  accomplished using the order_plays function
+'''
+def extract_player_tracking_data(f_name = '', f_names = []):
+  ...
+  ...
+  ...
+  return df_all_tracking, times
+```
+
 * Visualizing the play as an animation to get a sense of what's going on
 * First attempt to create a stagnant visualization image of a single play
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times

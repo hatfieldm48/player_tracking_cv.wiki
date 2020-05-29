@@ -8,6 +8,34 @@
    * Week 2: Redskins - Colts
 * Each game has an individual json file for each play, where all 22 players and the ball have their field location tracked in yards at every 0.10 second interval
 
+```
+{
+  "play_tracking": {
+    "game": {
+      < Overview data of the game, when it took place, who played, ... >
+    },
+    "play": {
+      < Overview of the play, where on the field it was, time remaining in the game, who was in possession, play type, and a description of what happened. >
+    },
+    "ball": {
+      "tracking": [ list of dictionarys with x, y, and time, at 0.10 second intervals ],
+    },
+    "home": {
+      "players": [
+        < An entry for all 11 players on the home team
+        "tracking": { x, y, time}
+      ]
+    },
+    "away": {
+      "players": [
+        < An entry for all 11 players on the home team
+        "tracking": { x, y, time}
+      ]
+    }
+  }
+}
+```
+
 ## Visualization of the Player Tracking Data
 
 * Formatting the json file into a pandas dataframe

@@ -1,0 +1,28 @@
+## Overview of the Player Tracking Data
+
+* The data used here is a sample of the NFL Next Gen Stats player tracking data from the following games in the 2018 season:
+   * Week 1: Rams - Raiders
+   * Week 1: Jaguars - Patriots
+   * Week 2: Ravens - Bengals 
+   * Week 2: Eagles - Buccaneers
+   * Week 2: Redskins - Colts
+* Each game has an individual json file for each play, where all 22 players and the ball have their field location tracked in yards at every 0.10 second interval
+
+## Visualization of the Player Tracking Data
+
+* Formatting the json file into a pandas dataframe
+* Visualizing the play as an animation to get a sense of what's going on
+* First attempt to create a stagnant visualization image of a single play
+   * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times
+* Change Point Detection to identify the hike and a reasonable dead ball time
+* Second attempt to create a stagnant visualization image of a single play using those times
+   * Solid track lines v Gradient track lines
+* Create images of all the plays
+
+## Computer Vision to Predict Type of Play
+
+* Using fastai, and the play images we just generated, try to create a classification model to predict if this play is either a run or a pass, real simple
+* Try 1: forgot to make the images as 224x224
+* Try 2: the correct size
+* Try 3: theory that there's too much "noise", so just plot the ball path
+* Try 4: include the ball's velocity as a colormap (code from the gradient lien)

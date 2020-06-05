@@ -56,6 +56,9 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 ```
 
 * Visualizing the play as an animation to get a sense of what's going on
+
+
+
 * First attempt to create a stagnant visualization image of a single play
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times
 * Change Point Detection to identify the hike and a reasonable dead ball time

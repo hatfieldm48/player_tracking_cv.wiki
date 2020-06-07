@@ -57,10 +57,6 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 
 * Visualizing the play as an animation to get a sense of what's going on
 
-[Example Animation](https://github.com/hatfieldm48/player_tracking_cv/blob/master/example_animation.mp4)
-
-![Example Animation](https://github.com/hatfieldm48/player_tracking_cv/blob/master/example_animation.gif)
-
 ![Example Animation Cropped](https://github.com/hatfieldm48/player_tracking_cv/blob/master/example_animation_cropped.gif)
 
 * First attempt to create a stagnant visualization image of a single play

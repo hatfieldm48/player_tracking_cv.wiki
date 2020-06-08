@@ -133,7 +133,7 @@ plt.show()
 
 ![Solid Track Lines Hike Only](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_hiketime_images.png)
 
-   * Additionally, what if we tried to encode more information into these images, like the velocity of the players or ball, or the time at which they were at a given x,y location
+* Next, what if we tried to encode more information into these images, like the velocity of the players or ball, or the time at which they were at a given x,y location
    * We could do this by incorporating a gradient into the colors of the home, away, and ball by using a colormap with the data of interest.
 
 * Create images of all the plays

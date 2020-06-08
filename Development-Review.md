@@ -67,7 +67,7 @@ def extract_player_tracking_data(f_name = '', f_names = []):
    * Also note that all these images are 224x224 for optimal computer vision neural net processing
 * Change Point Detection to identify the hike and a reasonable dead ball time
    * Using the python library ruptures (https://pypi.org/project/ruptures/), we can programtically predict the time of the hike, and a rough estimate of when the ball is "dead"
-   * In the below example, `ball_velocity.csv` is a table that looks like the below, which has been calculated with the Cartesian distance formula and divided by the regular time interval between each data point tracked by NextGenStats:
+   * In the below example, `ball_velocity.csv` is a table that looks like the below, where `speed` has been calculated with the Cartesian distance formula and divided by the regular time interval between each data point tracked by NextGenStats:
 
 | time | speed |
 | --- | --- |
@@ -99,6 +99,10 @@ plt.show()
 ```
 
 ![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_ruptures.PNG)
+
+* In the above image for this example, the y axis is showing the ball speed, and the x axis is time. The blue and red sections represent the true points of the hike and dead ball times, and the dotted black lines are the prediction from the algorithm. While this example looks really accurate, we can see in the below example that the prediction is not as neat.
+
+
 
 * Second attempt to create a stagnant visualization image of a single play using those times
    * Solid track lines v Gradient track lines

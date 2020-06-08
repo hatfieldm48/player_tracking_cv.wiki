@@ -66,6 +66,38 @@ def extract_player_tracking_data(f_name = '', f_names = []):
    * That's why these all look like a incoherent jumble of lines and nothing that resembles a play
    * Also note that all these images are 224x224 for optimal computer vision neural net processing
 * Change Point Detection to identify the hike and a reasonable dead ball time
+   * Using the python library ruptures (https://pypi.org/project/ruptures/), we can programtically predict the time of the hike, and a rough estimate of when the ball is "dead"
+   * In the below example, `ball_velocity.csv` is a table that looks like the below, which has been calculated with the Cartesian distance formula and divided by the regular time interval between each data point tracked by NextGenStats:
+
+| time | speed |
+| --- | --- |
+| 22:42.7 | 0 |
+| 22:42.8 | 3.132091952 |
+| 22:42.9 | 1.513274595 |
+| 22:43.0 | 1.118033989 |
+| 22:43.1 | 1.802775638 |
+
+```
+import matplotlib.pyplot as plt
+import ruptures as rpt
+import pandas as pd
+import numpy as np
+
+# load data
+example_csv = 'ball_velocity.csv'
+df = pd.read_csv(example_csv)
+speed_signal = np.array(df['speed']).reshape(-1,1)
+speed_breakpts = 2
+
+# predict
+speed_detection = rpt.Pelt(model="rbf").fit(speed_signal)
+speed_result = speed_detection.predict(pen=10)
+
+# display
+rpt.display(speed_signal, [155,242], speed_result)
+plt.show()
+```
+
 * Second attempt to create a stagnant visualization image of a single play using those times
    * Solid track lines v Gradient track lines
 * Create images of all the plays

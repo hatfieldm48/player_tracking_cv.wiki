@@ -58,6 +58,7 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 * Visualizing the play as an animation to get a sense of what's going on
 
 ![Example Animation Cropped](https://github.com/hatfieldm48/player_tracking_cv/blob/master/example_animation_cropped.gif)
+> made with https://ezgif.com/
 
 * First attempt to create a stagnant visualization image of a single play
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times

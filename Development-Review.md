@@ -98,7 +98,7 @@ rpt.display(speed_signal, [155,242], speed_result)
 plt.show()
 ```
 
-
+![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_ruptures.PNG)
 
 * Second attempt to create a stagnant visualization image of a single play using those times
    * Solid track lines v Gradient track lines

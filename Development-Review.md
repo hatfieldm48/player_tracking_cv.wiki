@@ -102,6 +102,28 @@ plt.show()
 
 * In the above image for this example, the y axis is showing the ball speed, and the x axis is time. The blue and red sections represent the true points of the hike and dead ball times, and the dotted black lines are the prediction from the algorithm. While this example looks really accurate, we can see in the below example that the prediction is not as neat.
 
+![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_ruptures_err.PNG)
+
+* This is the ball velocity from a play where the pass is intercepted and returned. Additionally, after the player who intercepted the pass is tackled, they continue to celebrate by running around with the ball, all of which is included in the play's location tracking. The ruptures algorithm again correctly predicts the hike, but it then predicts 4 additional break points along the way
+* Running the ruptures change point prediction algorithm for all of the sample plays we have yields the following results:
+
+| Number of Break Points | Count |
+| --- | --- |
+|0 Break(s) | 8 |
+|1 Break(s) |123|
+|2 Break(s) |290|
+|3 Break(s) |144|
+|4 Break(s) |41|
+|5 Break(s) |10|
+|6 Break(s) |2|
+|7 Break(s) |2|
+
+* And to best utilize these results without too much additional work, we'll implement the following logic
+   * If N==0: then don't use this image
+   * If N==1: then use that as the hike/start, and the last time as the end
+   * If N==2: good to go
+   * If N==3+, use the 3rd one for all of them
+
 
 
 * Second attempt to create a stagnant visualization image of a single play using those times

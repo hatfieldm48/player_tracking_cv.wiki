@@ -61,7 +61,10 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 > made with https://ezgif.com/
 
 * First attempt to create a stagnant visualization image of a single play
+![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_fulltime_images.png)
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times
+   * That's why these all look like a incoherent jumble of lines and nothing that resembles a play
+   * Also note that all these images are 224x224 for optimal computer vision neural net processing
 * Change Point Detection to identify the hike and a reasonable dead ball time
 * Second attempt to create a stagnant visualization image of a single play using those times
    * Solid track lines v Gradient track lines

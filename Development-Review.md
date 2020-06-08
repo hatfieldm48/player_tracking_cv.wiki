@@ -120,7 +120,7 @@ plt.show()
 |6 Break(s) |2|
 |7 Break(s) |2|
 
-* And to best utilize these results without too much additional work, we'll implement the following logic
+* And to best utilize these results without too much additional work, we'll implement the following logic, where `N` is the number of break points predicted
    * If N==0: then don't use this image
    * If N==1: then use that as the hike/start, and the last time as the end
    * If N==2: good to go
@@ -128,7 +128,14 @@ plt.show()
 
 
 * Second attempt to create a stagnant visualization image of a single play using those times
-   * Solid track lines v Gradient track lines
+   * The below images show the play tracks where the time starts at the hike and ends at a reasonably predicted dead ball point
+   * Visually we can see pretty quickly these are a better representation of the valuable data
+
+![Solid Track Lines Hike Only](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_hiketime_images.png)
+
+   * Additionally, what if we tried to encode more information into these images, like the velocity of the players or ball, or the time at which they were at a given x,y location
+   * We could do this by incorporating a gradient into the colors of the home, away, and ball by using a colormap with the data of interest.
+
 * Create images of all the plays
 
 ## Computer Vision to Predict Type of Play

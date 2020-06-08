@@ -57,11 +57,11 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 
 * Visualizing the play as an animation to get a sense of what's going on
 
-![Example Animation Cropped](https://github.com/hatfieldm48/player_tracking_cv/blob/master/example_animation_cropped.gif)
+![Example Animation Cropped](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/example_animation_cropped.gif)
 > made with https://ezgif.com/
 
 * First attempt to create a stagnant visualization image of a single play
-![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_fulltime_images.png)
+![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_fulltime_images.png)
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times
    * That's why these all look like a incoherent jumble of lines and nothing that resembles a play
    * Also note that all these images are 224x224 for optimal computer vision neural net processing
@@ -97,6 +97,8 @@ speed_result = speed_detection.predict(pen=10)
 rpt.display(speed_signal, [155,242], speed_result)
 plt.show()
 ```
+
+
 
 * Second attempt to create a stagnant visualization image of a single play using those times
    * Solid track lines v Gradient track lines

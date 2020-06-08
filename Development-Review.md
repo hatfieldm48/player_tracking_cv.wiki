@@ -63,8 +63,10 @@ def extract_player_tracking_data(f_name = '', f_names = []):
 * First attempt to create a stagnant visualization image of a single play
 ![](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_fulltime_images.png)
    * Biggest issue is that the plays start/stop time isn't tied to the hike or dead ball times
+   * However, after reviewing the json file above, the play's metadata doesn't contain any information to define the time of the hike, or when the play or ball is whistled dead.
    * That's why these all look like a incoherent jumble of lines and nothing that resembles a play
    * Also note that all these images are 224x224 for optimal computer vision neural net processing
+   * To programmatically identify the hike and dead ball, we'll turn to change point detection algorithms
 * Change Point Detection to identify the hike and a reasonable dead ball time
    * Using the python library ruptures (https://pypi.org/project/ruptures/), we can programtically predict the time of the hike, and a rough estimate of when the ball is "dead"
    * In the below example, `ball_velocity.csv` is a table that looks like the below, where `speed` has been calculated with the Cartesian distance formula and divided by the regular time interval between each data point tracked by NextGenStats:
@@ -123,7 +125,6 @@ plt.show()
    * If N==1: then use that as the hike/start, and the last time as the end
    * If N==2: good to go
    * If N==3+, use the 3rd one for all of them
-
 
 
 * Second attempt to create a stagnant visualization image of a single play using those times

@@ -135,14 +135,30 @@ plt.show()
 
 * Next, what if we tried to encode more information into these images, like the velocity of the players or ball, or the time at which they were at a given x,y location
    * We could do this by incorporating a gradient into the colors of the home, away, and ball by using a colormap with the data of interest.
+   * The play images below incorporate linear color maps from dark red/blue to white accordingly only to the time at position. This is a really simple visualization component, that might not add much value as is, but demonstrates how we can encode further information via the color of the tracks.
 
 ![From Hike Color Gradient](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_hiketime_playerspeed.png)
 
-* Create images of all the plays
-
 ## Computer Vision to Predict Type of Play
 
-* Using fastai, and the play images we just generated, try to create a classification model to predict if this play is either a run or a pass, real simple
+* Using fastai, and the play images outlined above, we can try to create a classification model to predict if this play is either a run or a pass, real simple
+* We'll be creating each play image with the naming convention of either `pass_N.png` or `run_N.png`, based on the play type, and a nominal counting id
+
+* Loading in the Data
+
+```
+path_img = 'C:/path/to/play_images/'
+fnames = get_image_files(path_img)
+pat = r'/([^/]+)_\d+.png$'
+
+data = ImageDataBunch.from_name_re(path_img, fnames, pat, ds_tfms=get_transforms(), size=224, bs=bs).normalize(imagenet_stats)
+```
+
+* Train the model
+   * ...
+* Evaluate the results
+   * ...
+
 * Try 1: forgot to make the images as 224x224
 * Try 2: the correct size
 * Try 3: theory that there's too much "noise", so just plot the ball path

@@ -199,8 +199,9 @@ interp.plot_confusion_matrix(figsize=(12,12), dpi=60)
 * Try 3: theory that there's too much "noise", so just plot the ball path
    * The visualizations being feed into the network's training are the same ones that are displayed above, from predicted hike to dead ball times, and using single color lines to display the home team, away team, and ball. It seems possible that the image is just filled with unnecessary noise.
    * As a response, we'll try training a network on images with just the ball's track path, as seen below
-   * <Insert 4x1 block of ball only 1 color plays>
    * Results
+
+![Hiketime Ball Only](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_hiketime_ballonly.png)
 
 |epoch | error_rate|
 |---|---|
@@ -211,8 +212,9 @@ interp.plot_confusion_matrix(figsize=(12,12), dpi=60)
 
 * Try 4: include the ball's velocity as a colormap (code from the gradient lien)
    * As we can see, that really didn't do any better, but what if we take the now simple image, and add in more information by color encoding the ball's velocity, as seen below
-   * <Insert 4x1 block of ball only 1 color plays>
    * Results
+
+![Hiketime Ball Speed](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_hiketime_ballspeed.png)
 
 |epoch | error_rate|
 |---|---|

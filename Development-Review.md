@@ -176,6 +176,47 @@ interp.plot_confusion_matrix(figsize=(12,12), dpi=60)
 ```
 
 * Try 1: forgot to make the images as 224x224
+   * On the first try through implementing a fastai classification neural network, I had actually forgotten that the performance would be optimized for a 224x224 set of images. The images I first tested on were just a size similar to what the above animation shows.
+   * Results
+
+| epoch | error_rate |
+|---|---|
+| 0 | 0.319672 |
+| 1 | 0.278689|
+| 2 | 0.237705|
+| 3 | 0.245902|
+
 * Try 2: the correct size
+   * The next set of results show the improvement from using the exact same visualizations, but just formatting the exported images to be 224x224
+   * Results
+
+| epoch | error_rate
+| 0 | 0.213115
+| 1 | 0.180328
+| 2 | 0.188525
+| 3 | 0.196721
+
 * Try 3: theory that there's too much "noise", so just plot the ball path
+   * The visualizations being feed into the network's training are the same ones that are displayed above, from predicted hike to dead ball times, and using single color lines to display the home team, away team, and ball. It seems possible that the image is just filled with unnecessary noise.
+   * As a response, we'll try training a network on images with just the ball's track path, as seen below
+   * <Insert 4x1 block of ball only 1 color plays>
+   * Results
+
+|epoch | error_rate|
+|---|---|
+| 0| 0.229508|
+| 1| 0.286885|
+| 2| 0.196721|
+| 3| 0.204918|
+
 * Try 4: include the ball's velocity as a colormap (code from the gradient lien)
+   * As we can see, that really didn't do any better, but what if we take the now simple image, and add in more information by color encoding the ball's velocity, as seen below
+   * <Insert 4x1 block of ball only 1 color plays>
+   * Results
+
+|epoch | error_rate|
+|---|---|
+#   0     | 0.098361|
+#   1     | 0.057377|
+#   2     | 0.098361|
+#   3     | 0.057377

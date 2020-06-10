@@ -221,4 +221,10 @@ interp.plot_confusion_matrix(figsize=(12,12), dpi=60)
 | 0| 0.098361|
 | 1| 0.057377|
 | 2| 0.098361|
-| 3| 0.057377
+| 3| 0.057377|
+
+* This last training result looks great. After 4 epochs, we've got an error rate of 5.7%. Now we can use the code from the above `Evaluate the Results` section to see where this network is still displaying the error:
+
+![Confusion Matrix](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_confusion_matrix.png)
+
+![Visual Errors](https://github.com/hatfieldm48/player_tracking_cv/blob/master/wiki_files/wiki_prediction-actual-loss-probability.PNG)

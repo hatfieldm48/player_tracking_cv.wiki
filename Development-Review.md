@@ -147,6 +147,9 @@ plt.show()
 * Loading in the Data
 
 ```
+from fastai.vision import *
+from fastai.metrics import error_rate
+
 path_img = 'C:/path/to/play_images/'
 fnames = get_image_files(path_img)
 pat = r'/([^/]+)_\d+.png$'
@@ -155,9 +158,22 @@ data = ImageDataBunch.from_name_re(path_img, fnames, pat, ds_tfms=get_transforms
 ```
 
 * Train the model
-   * ...
+
+```
+learn = cnn_learner(data, models.resnet34, metrics=error_rate)
+learn.fit_one_cycle(4)
+learn.save('stage-1-224-ballspeed')
+```
+
 * Evaluate the results
-   * ...
+
+```
+interp = ClassificationInterpretation.from_learner(learn)
+losses,idxs = interp.top_losses()
+
+interp.plot_top_losses(9, figsize=(15,11))
+interp.plot_confusion_matrix(figsize=(12,12), dpi=60)
+```
 
 * Try 1: forgot to make the images as 224x224
 * Try 2: the correct size
